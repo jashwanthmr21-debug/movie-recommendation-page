@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JKHB Movie Recommendation</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cinema: {
+              bg: '#0b0f19',
+              card: '#141b2d',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+
+  <!-- Ambient Cinematic Background Glows -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-[28rem] h-[28rem] bg-indigo-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/4 -right-40 w-[30rem] h-[30rem] bg-amber-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-[26rem] h-[26rem] bg-rose-600/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
+        <!-- Brand Logo & Title -->
+        <a href="#top" class="flex items-center gap-3 group w-fit">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-rose-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform shrink-0">
+            <svg class="w-5 h-5 text-[#0b0f19]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6.47L5.76 10H20v8H4V6.47M22 4h-4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4z"/>
+            </svg>
+          </div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-amber-100 to-rose-300 bg-clip-text text-transparent">
+            JKHB Movie Recommendation
+          </span>
+        </a>
+
+        <!-- Quick Genre Jump Links -->
+        <nav aria-label="Quick Genre Navigation" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <a href="#scifi-action" data-nav-genre="scifi-action" class="nav-jump-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors">
+            Sci-Fi &amp; Action
+          </a>
+          <a href="#indian-action" data-nav-genre="indian-action" class="nav-jump-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors">
+            Indian Action
+          </a>
+          <a href="#thriller-suspense" data-nav-genre="thriller-suspense" class="nav-jump-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors">
+            Thriller &amp; Suspense
+          </a>
+          <a href="#drama-inspiration" data-nav-genre="drama-inspiration" class="nav-jump-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors">
+            Drama &amp; Inspiration
+          </a>
+          <a href="#comedy-feelgood" data-nav-genre="comedy-feelgood" class="nav-jump-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors">
+            Comedy &amp; Feel-Good
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative pt-10 pb-8 sm:pt-16 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#141b2d] via-[#101728] to-indigo-950/60 border border-white/10 p-7 sm:p-12 lg:p-14 shadow-2xl">
+        <!-- Subtle Film-Grain / Dot Overlay -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, rgba(251, 191, 36, 0.4) 1px, transparent 0); background-size: 26px 26px;"></div>
+
+        <div class="relative max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/25 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Campus Cinema Guide
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight mb-4">
+            JKHB
+            <span class="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">
+              Movie Recommendation
+            </span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+            Curated picks across genres — click any movie to explore details and stream directly on OTT.
+          </p>
+
+          <!-- Genre Filter Pills -->
+          <div class="space-y-2.5">
+            <span class="block text-xs font-bold uppercase tracking-widest text-slate-400">Filter by Genre</span>
+            <div id="filter-pills" class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Filter movies by genre">
+              <!-- Filter buttons rendered dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content: Genre Sections & Movie Cards -->
+  <main id="genres-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-14">
+    <!-- Dynamically populated via JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#080b13]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-rose-600 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#0b0f19]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6.47L5.76 10H20v8H4V6.47M22 4h-4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-white tracking-tight">JKHB Movie Recommendation</span>
+          <p class="text-xs text-slate-400">Handpicked films across 5 genres with direct OTT streaming links.</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 text-center sm:text-right">
+        Stream on JioHotstar, Amazon Prime Video &amp; Netflix.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Movie Info Modal -->
+  <div
+    id="movie-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-200"></div>
+
+    <!-- Modal Panel -->
+    <div
+      id="modal-panel"
+      class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#141b2d] border border-white/15 shadow-2xl shadow-black/80 transform transition-all duration-200 scale-95 opacity-0"
+    >
+      <!-- Dynamic Cinematic Modal Header -->
+      <div id="modal-banner" class="relative p-6 sm:p-8 overflow-hidden">
+        <!-- Decorative SVG Pattern -->
+        <div id="modal-motif" class="absolute inset-0 opacity-20 pointer-events-none"></div>
+
+        <!-- Close Button (X) -->
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close movie details"
+          class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#0b0f19]/70 hover:bg-[#0b0f19] text-white border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="relative z-10 pr-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="modal-genre" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0b0f19]/70 text-amber-300 border border-white/15">
+              Genre
+            </span>
+            <span id="modal-year" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#0b0f19]/70 text-slate-200 border border-white/10">
+              Year
+            </span>
+            <span id="modal-runtime" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#0b0f19]/70 text-slate-200 border border-white/10">
+              Runtime
+            </span>
+          </div>
+
+          <h2 id="modal-title" class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Movie Title
+          </h2>
+
+          <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#0b0f19]/75 border border-amber-400/30">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+            <span id="modal-rating" class="text-sm font-bold text-amber-300">8.5/10</span>
+            <span class="text-xs text-slate-400">IMDb</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Details Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Plot Synopsis -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-amber-300/90 mb-2">Plot Synopsis</h3>
+          <p id="modal-synopsis" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Synopsis text.
+          </p>
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0b0f19]/60 border border-white/10 rounded-2xl p-4 sm:p-5">
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Director</span>
+            <p id="modal-director" class="text-sm font-semibold text-white">Director</p>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Language(s)</span>
+            <p id="modal-languages" class="text-sm font-semibold text-white">Languages</p>
+          </div>
+          <div class="sm:col-span-2 pt-2 border-t border-white/10">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Main Cast</span>
+            <p id="modal-cast" class="text-sm font-semibold text-white">Cast</p>
+          </div>
+        </div>
+
+        <!-- Prominent OTT Action Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-white/10">
+          <div class="text-xs sm:text-sm text-slate-400">
+            Streaming on <strong id="modal-ott-name" class="text-white">Platform</strong>
+          </div>
+          <a
+            id="modal-ott-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span id="modal-ott-btn-text">Watch on Platform</span>
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    // Reusable subtle SVG geometric/film motifs for custom movie posters
+    const svgMotifs = {
+      orbit: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="50" r="70" stroke="white" stroke-width="1" stroke-dasharray="4 6"/><circle cx="150" cy="50" r="42" stroke="white" stroke-width="1.2"/><circle cx="150" cy="50" r="14" fill="white" fill-opacity="0.2"/></svg>`,
+      lightning: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M125 10L65 105H115L95 190L165 88H115L125 10Z" stroke="white" stroke-width="1.5" fill="white" fill-opacity="0.08"/></svg>`,
+      fire: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100 180C140 180 165 145 165 108C165 72 135 45 122 20C115 48 96 62 96 62C96 62 104 38 86 22C62 48 45 78 45 112C45 150 68 180 100 180Z" stroke="white" stroke-width="1.4" fill="white" fill-opacity="0.08"/></svg>`,
+      gold: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="100,15 180,65 155,175 45,175 20,65" stroke="white" stroke-width="1.3" fill="white" fill-opacity="0.07"/><polygon points="100,45 150,78 135,148 65,148 50,78" stroke="white" stroke-width="1"/></svg>`,
+      crosshair: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="130" cy="80" r="52" stroke="white" stroke-width="1.2"/><circle cx="130" cy="80" r="24" stroke="white" stroke-width="1.2"/><line x1="130" y1="15" x2="130" y2="145" stroke="white" stroke-width="1"/><line x1="65" y1="80" x2="195" y2="80" stroke="white" stroke-width="1"/></svg>`,
+      film: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="35" y="25" width="130" height="150" rx="12" stroke="white" stroke-width="1.4"/><line x1="62" y1="25" x2="62" y2="175" stroke="white" stroke-width="1"/><line x1="138" y1="25" x2="138" y2="175" stroke="white" stroke-width="1"/><rect x="74" y="45" width="52" height="36" rx="4" fill="white" fill-opacity="0.1"/><rect x="74" y="105" width="52" height="36" rx="4" fill="white" fill-opacity="0.1"/></svg>`,
+      peaks: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 175L75 65L120 135L150 90L195 175H10Z" stroke="white" stroke-width="1.4" fill="white" fill-opacity="0.08"/></svg>`,
+      spark: `<svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M130 20L142 68L190 80L142 92L130 140L118 92L70 80L118 68L130 20Z" stroke="white" stroke-width="1.4" fill="white" fill-opacity="0.1"/></svg>`,
+    };
+
+    // Curated movie catalog organized by exact requested genres
+    const movieGenres = [
+      {
+        id: 'scifi-action',
+        shortLabel: 'Sci-Fi & Action',
+        title: 'Sci-Fi & Action',
+        subtitle: 'Epic cosmic adventures, time-travel heists, and high-stakes spectacle.',
+        accentBar: 'from-cyan-400 to-indigo-500',
+        movies: [
+          {
+            id: 'avengers-endgame',
+            title: 'Avengers: Endgame',
+            year: 2019,
+            runtime: '3h 1m',
+            rating: '8.4/10',
+            languages: 'English, Hindi, Tamil, Telugu',
+            director: 'Anthony Russo, Joe Russo',
+            cast: 'Robert Downey Jr., Chris Evans, Scarlett Johansson, Mark Ruffalo, Chris Hemsworth',
+            synopsis:
+              "After the devastating events of Infinity War, the remaining Avengers assemble once more to reverse Thanos's actions and restore balance to the universe in an epic time-travel heist.",
+            ott: 'JioHotstar',
+            ottUrl: 'https://www.hotstar.com/in/movies/avengers-endgame/1260013556',
+            ottBadgeClass: 'bg-blue-500/20 text-blue-200 border-blue-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-600/30',
+            posterGradient: 'from-indigo-950 via-purple-900 to-rose-900',
+            motif: 'lightning',
+            posterTag: 'MARVEL SAGA',
+            tagline: 'Whatever it takes.'
+          },
+          {
+            id: 'interstellar',
+            title: 'Interstellar',
+            year: 2014,
+            runtime: '2h 49m',
+            rating: '8.7/10',
+            languages: 'English, Hindi',
+            director: 'Christopher Nolan',
+            cast: 'Matthew McConaughey, Anne Hathaway, Jessica Chastain, Michael Caine',
+            synopsis:
+              'With Earth becoming uninhabitable, a former NASA pilot leads a team of astronauts through a wormhole near Saturn in a desperate mission to find a new home for humanity.',
+            ott: 'Amazon Prime Video',
+            ottUrl: 'https://www.primevideo.com/detail/0F5ZWKMGYEEZ2JDJXBYMY3MDJ2',
+            ottBadgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-sky-600/30',
+            posterGradient: 'from-slate-950 via-sky-950 to-amber-900',
+            motif: 'orbit',
+            posterTag: 'SPACE ODYSSEY',
+            tagline: 'Mankind was born on Earth. It was never meant to die here.'
+          }
+        ]
+      },
+      {
+        id: 'indian-action',
+        shortLabel: 'Indian Action',
+        title: 'Indian Action Blockbusters',
+        subtitle: 'Larger-than-life heroes, electrifying set pieces, and roaring mass cinema.',
+        accentBar: 'from-amber-400 to-rose-600',
+        movies: [
+          {
+            id: 'rrr',
+            title: 'RRR',
+            year: 2022,
+            runtime: '3h 7m',
+            rating: '7.8/10',
+            languages: 'Telugu, Hindi, Tamil, Kannada',
+            director: 'S. S. Rajamouli',
+            cast: 'N. T. Rama Rao Jr., Ram Charan, Ajay Devgn, Alia Bhatt',
+            synopsis:
+              'Set in pre-independence India, a fearless tribal warrior on a rescue mission crosses paths with a determined officer serving the British forces, forging an unforgettable bond of brotherhood and rebellion.',
+            ott: 'Netflix',
+            ottUrl: 'https://www.netflix.com/title/81476453',
+            ottBadgeClass: 'bg-red-500/20 text-red-200 border-red-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 shadow-red-600/30',
+            posterGradient: 'from-red-950 via-orange-900 to-amber-800',
+            motif: 'fire',
+            posterTag: 'PERIOD EPIC',
+            tagline: 'Rise. Roar. Revolt.'
+          },
+          {
+            id: 'kgf-chapter-2',
+            title: 'K.G.F: Chapter 2',
+            year: 2022,
+            runtime: '2h 48m',
+            rating: '8.2/10',
+            languages: 'Kannada, Hindi, Tamil, Telugu, Malayalam',
+            director: 'Prashanth Neel',
+            cast: 'Yash, Sanjay Dutt, Raveena Tandon, Srinidhi Shetty',
+            synopsis:
+              'Rocky rises as the undisputed ruler of the Kolar Gold Fields, becoming a savior to the oppressed while facing formidable new enemies—Adheera and Prime Minister Ramika Sen—who threaten his empire.',
+            ott: 'Amazon Prime Video',
+            ottUrl: 'https://www.primevideo.com/detail/0OLFV66669RCQ9BSC7YCWOZA6S',
+            ottBadgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-sky-600/30',
+            posterGradient: 'from-stone-950 via-amber-950 to-yellow-800',
+            motif: 'gold',
+            posterTag: 'KANNADA BLOCKBUSTER',
+            tagline: 'The world is my territory.'
+          }
+        ]
+      },
+      {
+        id: 'thriller-suspense',
+        shortLabel: 'Thriller & Suspense',
+        title: 'Thriller & Suspense',
+        subtitle: 'Gripping investigations, razor-sharp mind games, and edge-of-the-seat twists.',
+        accentBar: 'from-rose-500 to-purple-600',
+        movies: [
+          {
+            id: 'vikram',
+            title: 'Vikram',
+            year: 2022,
+            runtime: '2h 54m',
+            rating: '8.3/10',
+            languages: 'Tamil, Hindi, Telugu, Kannada, Malayalam',
+            director: 'Lokesh Kanagaraj',
+            cast: 'Kamal Haasan, Vijay Sethupathi, Fahadh Faasil',
+            synopsis:
+              'A covert black-ops investigator looking into a string of masked vigilante murders uncovers a massive drug syndicate and a shadowy former commander with a personal vendetta.',
+            ott: 'JioHotstar',
+            ottUrl: 'https://www.hotstar.com/in/movies/vikram/1260106598',
+            ottBadgeClass: 'bg-blue-500/20 text-blue-200 border-blue-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-600/30',
+            posterGradient: 'from-zinc-950 via-rose-950 to-red-900',
+            motif: 'crosshair',
+            posterTag: 'ACTION THRILLER',
+            tagline: 'Once upon a time, there lived a ghost.'
+          },
+          {
+            id: 'drishyam',
+            title: 'Drishyam',
+            year: 2015,
+            runtime: '2h 43m',
+            rating: '8.2/10',
+            languages: 'Hindi',
+            director: 'Nishikant Kamat',
+            cast: 'Ajay Devgn, Tabu, Shriya Saran',
+            synopsis:
+              'When a dark secret threatens to destroy his family, a sharp-witted cable operator uses his knowledge of cinema to craft an airtight alibi and outsmart a relentless police investigation.',
+            ott: 'JioHotstar',
+            ottUrl: 'https://www.hotstar.com/in/movies/drishyam/1271629726',
+            ottBadgeClass: 'bg-blue-500/20 text-blue-200 border-blue-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-600/30',
+            posterGradient: 'from-slate-950 via-emerald-950 to-teal-900',
+            motif: 'film',
+            posterTag: 'CRIME MYSTERY',
+            tagline: 'Visuals can be deceptive.'
+          }
+        ]
+      },
+      {
+        id: 'drama-inspiration',
+        shortLabel: 'Drama & Inspiration',
+        title: 'Drama & Inspiration',
+        subtitle: 'Powerful human stories of resilience, rooted folklore, and unyielding spirit.',
+        accentBar: 'from-amber-300 to-orange-500',
+        movies: [
+          {
+            id: '12th-fail',
+            title: '12th Fail',
+            year: 2023,
+            runtime: '2h 27m',
+            rating: '8.8/10',
+            languages: 'Hindi, Tamil, Telugu, Kannada, Malayalam',
+            director: 'Vidhu Vinod Chopra',
+            cast: 'Vikrant Massey, Medha Shankr, Anant V Joshi',
+            synopsis:
+              "Based on a true story, Manoj Kumar Sharma overcomes extreme poverty and repeated setbacks with relentless perseverance and integrity to crack India's toughest civil services exam, the UPSC.",
+            ott: 'JioHotstar',
+            ottUrl: 'https://www.hotstar.com/in/movies/12th-fail/1260161273',
+            ottBadgeClass: 'bg-blue-500/20 text-blue-200 border-blue-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-600/30',
+            posterGradient: 'from-indigo-950 via-slate-900 to-amber-900',
+            motif: 'peaks',
+            posterTag: 'TRUE STORY',
+            tagline: 'Restart. Never give up.'
+          },
+          {
+            id: 'kantara',
+            title: 'Kantara',
+            year: 2022,
+            runtime: '2h 28m',
+            rating: '8.1/10',
+            languages: 'Kannada, Hindi, Tamil, Telugu, Malayalam',
+            director: 'Rishab Shetty',
+            cast: 'Rishab Shetty, Sapthami Gowda, Kishore, Achyuth Kumar',
+            synopsis:
+              'Set in a coastal Karnataka village, this gripping folklore drama explores the clash between human greed and ancient forest traditions, centering on a rebellious villager drawn toward his ancestral destiny.',
+            ott: 'Amazon Prime Video',
+            ottUrl: 'https://www.primevideo.com/detail/0L2CP3W1JZB3EE2KRZYSOXF221',
+            ottBadgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-sky-600/30',
+            posterGradient: 'from-stone-950 via-orange-950 to-amber-800',
+            motif: 'fire',
+            posterTag: 'FOLKLORE DRAMA',
+            tagline: 'A legend awakens in the mystical forest.'
+          }
+        ]
+      },
+      {
+        id: 'comedy-feelgood',
+        shortLabel: 'Comedy & Feel-Good',
+        title: 'Comedy & Feel-Good',
+        subtitle: 'Unforgettable college memories, heartfelt laughs, and timeless life lessons.',
+        accentBar: 'from-emerald-400 to-teal-500',
+        movies: [
+          {
+            id: '3-idiots',
+            title: '3 Idiots',
+            year: 2009,
+            runtime: '2h 50m',
+            rating: '8.4/10',
+            languages: 'Hindi',
+            director: 'Rajkumar Hirani',
+            cast: 'Aamir Khan, R. Madhavan, Sharman Joshi, Boman Irani, Kareena Kapoor',
+            synopsis:
+              'Two friends embark on a road trip to find their long-lost engineering college companion, Rancho, reliving hilarious hostel memories and his unconventional lessons on chasing excellence over success.',
+            ott: 'Amazon Prime Video',
+            ottUrl: 'https://www.primevideo.com/detail/0IMQLIS5J8EC6OLJBZAIAWY0XF',
+            ottBadgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-sky-600/30',
+            posterGradient: 'from-emerald-950 via-teal-900 to-amber-800',
+            motif: 'spark',
+            posterTag: 'CAMPUS CLASSIC',
+            tagline: 'Chase excellence, success will follow.'
+          },
+          {
+            id: 'chhichhore',
+            title: 'Chhichhore',
+            year: 2019,
+            runtime: '2h 23m',
+            rating: '8.3/10',
+            languages: 'Hindi',
+            director: 'Nitesh Tiwari',
+            cast: 'Sushant Singh Rajput, Shraddha Kapoor, Varun Sharma, Tahir Raj Bhasin',
+            synopsis:
+              'A bittersweet reunion brings seven middle-aged college friends back together as they recount their wild, laughter-filled hostel days as "losers" to teach a life-changing lesson about handling failure.',
+            ott: 'JioHotstar',
+            ottUrl: 'https://www.hotstar.com/in/movies/chhichhore/1260012713',
+            ottBadgeClass: 'bg-blue-500/20 text-blue-200 border-blue-400/30',
+            ottBtnClass: 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-600/30',
+            posterGradient: 'from-indigo-950 via-violet-900 to-amber-800',
+            motif: 'spark',
+            posterTag: 'HOSTEL NOSTALGIA',
+            tagline: 'Success is not final, failure is not fatal.'
+          }
+        ]
+      }
+    ];
+
+    // State & Lookup Map
+    let activeGenreFilter = 'all';
+    const movieMap = new Map();
+    movieGenres.forEach((genre) => {
+      genre.movies.forEach((movie) => {
+        movieMap.set(movie.id, { ...movie, genreTitle: genre.title });
+      });
+    });
+
+    // Render Genre Filter Pills in Hero
+    function renderFilterPills() {
+      const pillsContainer = document.getElementById('filter-pills');
+      pillsContainer.innerHTML = '';
+
+      const options = [
+        { id: 'all', label: 'All Genres' },
+        ...movieGenres.map((g) => ({ id: g.id, label: g.shortLabel })),
+      ];
+
+      options.forEach((opt) => {
+        const isActive = activeGenreFilter === opt.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.textContent = opt.label;
+        btn.className = isActive
+          ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-400 to-rose-500 text-[#0b0f19] shadow-lg shadow-amber-500/20 transition-all cursor-pointer'
+          : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-amber-400/40 hover:text-amber-200 hover:bg-white/10 transition-all cursor-pointer';
+
+        btn.addEventListener('click', () => {
+          activeGenreFilter = opt.id;
+          renderFilterPills();
+          renderGenres();
+        });
+
+        pillsContainer.appendChild(btn);
+      });
+    }
+
+    // Build HTML for an individual Movie Card
+    function createMovieCardHTML(movie) {
+      return `
+        <article
+          data-movie-id="${movie.id}"
+          tabindex="0"
+          role="button"
+          aria-label="View details for ${movie.title}"
+          class="group relative flex flex-col rounded-3xl overflow-hidden bg-[#141b2d] border border-white/10 hover:border-amber-400/45 shadow-xl hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <!-- Custom Artistic CSS/SVG Poster Banner -->
+          <div class="relative h-52 sm:h-56 bg-gradient-to-br ${movie.posterGradient} p-5 flex flex-col justify-between overflow-hidden">
+            <!-- SVG Geometric / Film Motif -->
+            <div class="absolute inset-0 opacity-25 pointer-events-none group-hover:scale-105 transition-transform duration-500">
+              ${svgMotifs[movie.motif] || svgMotifs.film}
+            </div>
+            <!-- Subtle Dark Vignette for Text Legibility -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#141b2d] via-black/20 to-black/30 pointer-events-none"></div>
+
+            <!-- Top Badges: Release Year & IMDb Rating -->
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#0b0f19]/65 text-slate-200 border border-white/15 backdrop-blur-sm">
+                ${movie.posterTag} • ${movie.year}
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0b0f19]/75 border border-amber-400/35 text-amber-300 text-xs font-extrabold backdrop-blur-sm">
+                ★ ${movie.rating}
+              </span>
+            </div>
+
+            <!-- Stylized Poster Title & Tagline -->
+            <div class="relative z-10 mt-auto">
+              <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight drop-shadow-md group-hover:text-amber-300 transition-colors">
+                ${movie.title}
+              </h3>
+              <p class="text-xs text-slate-200/80 italic mt-1 line-clamp-1">
+                “${movie.tagline}”
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-400">
+                  Runtime: <span class="text-slate-200">${movie.runtime}</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${movie.ottBadgeClass}">
+                  ${movie.ott}
+                </span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-300/90 line-clamp-2 leading-relaxed">
+                ${movie.synopsis}
+              </p>
+
+              <p class="text-xs text-slate-400">
+                <span class="text-slate-300 font-semibold">Director:</span> ${movie.director}
+              </p>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-300 group-hover:translate-x-1 transition-transform">
+                More Info
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+
+              <!-- Direct OTT Link Button (stops propagation so it goes directly to OTT) -->
+              <a
+                href="${movie.ottUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="event.stopPropagation()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-md transition-all hover:scale-[1.03] active:scale-[0.98] ${movie.ottBtnClass}"
+              >
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                Watch on ${movie.ott}
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Render Genre Sections based on active filter
+    function renderGenres() {
+      const container = document.getElementById('genres-container');
+      container.innerHTML = '';
+
+      const genresToRender =
+        activeGenreFilter === 'all'
+          ? movieGenres
+          : movieGenres.filter((g) => g.id === activeGenreFilter);
+
+      genresToRender.forEach((genre) => {
+        const section = document.createElement('section');
+        section.id = genre.id;
+        section.className = 'scroll-mt-24';
+
+        section.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 pb-3 border-b border-white/10">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-3">
+                <span class="w-1.5 h-7 rounded-full bg-gradient-to-b ${genre.accentBar}"></span>
+                ${genre.title}
+              </h2>
+              <p class="text-slate-400 text-sm sm:text-base mt-1">${genre.subtitle}</p>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-amber-300 bg-white/5 border border-white/10 rounded-full px-3 py-1 w-fit">
+              2 Picks
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            ${genre.movies.map((movie) => createMovieCardHTML(movie)).join('')}
+          </div>
+        `;
+
+        container.appendChild(section);
+      });
+
+      // Attach click & keyboard listeners to each movie card
+      document.querySelectorAll('[data-movie-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          openMovieModal(card.getAttribute('data-movie-id'));
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openMovieModal(card.getAttribute('data-movie-id'));
+          }
+        });
+      });
+    }
+
+    // Ensure navbar jump links reset filter to "All Genres" if a specific genre was hidden
+    document.querySelectorAll('.nav-jump-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (activeGenreFilter !== 'all') {
+          activeGenreFilter = 'all';
+          renderFilterPills();
+          renderGenres();
+        }
+      });
+    });
+
+    // Modal DOM References
+    const modal = document.getElementById('movie-modal');
+    const modalBackdrop = document.getElementById('modal-backdrop');
+    const modalPanel = document.getElementById('modal-panel');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalBanner = document.getElementById('modal-banner');
+    const modalMotif = document.getElementById('modal-motif');
+    const modalGenre = document.getElementById('modal-genre');
+    const modalYear = document.getElementById('modal-year');
+    const modalRuntime = document.getElementById('modal-runtime');
+    const modalTitle = document.getElementById('modal-title');
+    const modalRating = document.getElementById('modal-rating');
+    const modalSynopsis = document.getElementById('modal-synopsis');
+    const modalDirector = document.getElementById('modal-director');
+    const modalLanguages = document.getElementById('modal-languages');
+    const modalCast = document.getElementById('modal-cast');
+    const modalOttName = document.getElementById('modal-ott-name');
+    const modalOttLink = document.getElementById('modal-ott-link');
+    const modalOttBtnText = document.getElementById('modal-ott-btn-text');
+
+    // Open Movie Info Modal
+    function openMovieModal(movieId) {
+      try {
+        const movie = movieMap.get(movieId);
+        if (!movie) return;
+
+        modalBanner.className = `relative p-6 sm:p-8 overflow-hidden bg-gradient-to-br ${movie.posterGradient}`;
+        modalMotif.innerHTML = svgMotifs[movie.motif] || svgMotifs.film;
+        modalGenre.textContent = movie.genreTitle;
+        modalYear.textContent = movie.year;
+        modalRuntime.textContent = movie.runtime;
+        modalTitle.textContent = movie.title;
+        modalRating.textContent = movie.rating;
+        modalSynopsis.textContent = movie.synopsis;
+        modalDirector.textContent = movie.director;
+        modalLanguages.textContent = movie.languages;
+        modalCast.textContent = movie.cast;
+        modalOttName.textContent = movie.ott;
+
+        modalOttLink.href = movie.ottUrl;
+        modalOttLink.className = `inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] ${movie.ottBtnClass}`;
+        modalOttBtnText.textContent = `Watch on ${movie.ott}`;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+
+        // Trigger smooth entrance animation
+        requestAnimationFrame(() => {
+          modalPanel.classList.remove('scale-95', 'opacity-0');
+          modalPanel.classList.add('scale-100', 'opacity-100');
+        });
+
+        modalCloseBtn.focus();
+      } catch (err) {
+        console.error('Failed to open movie modal:', err);
+      }
+    }
+
+    // Close Movie Info Modal
+    function closeMovieModal() {
+      modalPanel.classList.remove('scale-100', 'opacity-100');
+      modalPanel.classList.add('scale-95', 'opacity-0');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }, 160);
+    }
+
+    // Modal Close Event Listeners
+    modalCloseBtn.addEventListener('click', closeMovieModal);
+    modalBackdrop.addEventListener('click', closeMovieModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeMovieModal();
+      }
+    });
+
+    // Initialize Application
+    renderFilterPills();
+    renderGenres();
+  </script>
+</body>
+</html>
